@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamidiyya Hifzul Quran Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --dark: #0d1f17;
+  --dark2: #132a1e;
+  --green: #1a5c3a;
+  --green-light: #2d7a50;
+  --green-muted: #1e4a30;
+  --gold: #c9a84c;
+  --gold-light: #e0bc6a;
+  --white: #ffffff;
+  --off-white: #f7f5f0;
+  --cream: #f0ead8;
+  --text: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --text-light: #888;
+  --border: #ddd5c0;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 70px;
+  background: rgba(13,31,23,0.95); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-logo-text { display: flex; align-items: center; gap: 12px; }
+.nav-logo-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; flex-shrink: 0;
+}
+.nav-brand-name { font-size: 14px; font-weight: 600; color: var(--white); line-height: 1.2; font-family: 'Poppins', sans-serif; }
+.nav-brand-name span { display: block; font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.45); }
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--dark);
+  padding: 9px 22px; border-radius: 6px;
+  font-size: 13px; font-weight: 700;
+  transition: background 0.2s; cursor: pointer; border: none;
+}
+.nav-cta:hover { background: var(--gold-light); }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; background: var(--dark);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 110px 48px 0;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1585036156171-384164a8c675?w=1600&q=80') center/cover no-repeat;
+  opacity: 0.14;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(13,31,23,0.98) 40%, rgba(13,31,23,0.65) 100%);
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: flex; flex-direction: column; align-items: flex-start;
+  position: relative; z-index: 2;
+  padding-bottom: 80px;
+}
+.hero-left { display: flex; flex-direction: column; align-items: flex-start; max-width: 680px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1.5px; background: var(--gold); }
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(42px, 5.5vw, 72px);
+  color: var(--white); line-height: 1.1; margin-bottom: 8px; font-weight: 700;
+}
+.hero h1 em { font-style: italic; color: var(--gold); display: block; }
+.hero-sub {
+  font-size: 16px; color: rgba(255,255,255,0.58);
+  line-height: 1.78; margin-bottom: 38px; max-width: 520px;
+  margin-top: 16px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-gold {
+  background: var(--gold); color: var(--dark);
+  padding: 13px 30px; border-radius: 8px;
+  font-size: 14px; font-weight: 700;
+  transition: background 0.2s, transform 0.15s; cursor: pointer; border: none;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline {
+  background: transparent; color: rgba(255,255,255,0.8);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  padding: 13px 30px; border-radius: 8px;
+  text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* STATS BAR — bottom of hero, white like MAQS */
+.hero-stats-bar {
+  position: relative; z-index: 2;
+  background: var(--white);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 3px solid var(--gold);
+}
+.hero-stat {
+  padding: 32px 20px; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num {
+  font-family: 'Poppins', sans-serif; font-size: 36px;
+  color: var(--dark); font-weight: 700; line-height: 1; margin-bottom: 8px;
+}
+.hero-stat-num span { color: var(--gold); }
+.hero-stat-label {
+  font-size: 11px; color: var(--text-light);
+  text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
+}
+
+/* ABOUT */
+#about { background: var(--off-white); padding: 100px 48px; }
+.about-inner-full { max-width: 1100px; margin: 0 auto; }
+.about-headline {
+  font-size: 18px; font-weight: 600; color: var(--green);
+  margin-bottom: 10px; line-height: 1.4;
+}
+.about-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 12px; }
+.about-col {}
+.about-highlights { display: flex; flex-direction: column; gap: 20px; }
+.about-highlight-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+}
+.about-hi-icon {
+  width: 44px; height: 44px; border-radius: 10px; background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.about-highlight-item h4 { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+.about-highlight-item p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.eyebrow::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--gold); }
+.section-title-dark { font-family: 'Poppins', sans-serif; font-size: clamp(28px, 3.5vw, 40px); color: var(--dark); line-height: 1.2; margin-bottom: 18px; }
+.body-text { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 14px; }
+.about-points { list-style: none; margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+.about-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; color: var(--text-mid); }
+.about-points li::before { content: '✦'; color: var(--gold); font-size: 9px; margin-top: 6px; flex-shrink: 0; }
+
+/* OFFERINGS */
+#features { background: var(--dark); padding: 100px 48px; }
+.features-inner { max-width: 1100px; margin: 0 auto; }
+.section-title-light { font-family: 'Poppins', sans-serif; font-size: clamp(30px, 4vw, 46px); color: var(--white); line-height: 1.2; margin-bottom: 12px; }
+.feat-sub { font-size: 15px; color: rgba(255,255,255,0.4); max-width: 500px; line-height: 1.7; margin-bottom: 52px; }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feat-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 16px; padding: 36px 30px;
+  display: flex; flex-direction: column; gap: 18px;
+  transition: background 0.25s, border-color 0.25s, transform 0.2s;
+}
+.feat-card:hover { background: rgba(201,168,76,0.07); border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+.feat-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: rgba(201,168,76,0.12);
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+}
+.feat-card h3 { font-family: 'Poppins', sans-serif; font-size: 22px; color: var(--white); line-height: 1.3; }
+.feat-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.75; flex: 1; }
+
+/* CONTACT */
+#contact { padding: 0; background: var(--off-white); }
+.contact-banner {
+  background: var(--green); padding: 60px 48px;
+  text-align: center;
+}
+.contact-banner h2 {
+  font-family: 'Poppins', sans-serif; font-size: clamp(32px, 4vw, 48px);
+  color: var(--white); margin-bottom: 10px;
+}
+.contact-banner p {
+  font-size: 14px; color: var(--gold); letter-spacing: 0.05em;
+}
+.contact-cols-wrap {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  max-width: 1100px; margin: 0 auto;
+  padding: 60px 48px;
+  gap: 0;
+  background: url("data:image/svg+xml,%3Csvg width='600' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='300' cy='200' r='280' fill='none' stroke='%231a5c3a' stroke-width='1' opacity='0.05'/%3E%3Ccircle cx='300' cy='200' r='220' fill='none' stroke='%231a5c3a' stroke-width='1' opacity='0.05'/%3E%3Ccircle cx='300' cy='200' r='160' fill='none' stroke='%231a5c3a' stroke-width='1' opacity='0.05'/%3E%3C/svg%3E") center/cover no-repeat;
+}
+.contact-col-item {
+  text-align: center; padding: 40px 32px;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.contact-col-item:last-child { border-right: none; }
+.contact-col-icon {
+  font-size: 36px; margin-bottom: 8px;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--cream); display: flex; align-items: center; justify-content: center;
+}
+.contact-col-item h3 {
+  font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 4px;
+}
+.contact-col-item p { font-size: 15px; color: var(--text-mid); line-height: 1.6; }
+.contact-col-item a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 16px; }
+.contact-col-item a:hover { color: var(--green); }
+.contact-col-item span { font-size: 13px; color: var(--text-light); }
+.contact-col-line {
+  width: 48px; height: 3px; background: var(--gold);
+  border-radius: 2px; margin-top: 8px;
+}
+.contact-map-wrap { display: none; }
+
+/* FOOTER */
+footer { background: var(--dark); border-top: 1px solid rgba(201,168,76,0.15); padding: 56px 48px 32px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 40px; flex-wrap: wrap;
+  padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 28px;
+}
+.footer-brand-name { font-family: 'Poppins', sans-serif; font-size: 24px; color: var(--white); margin-bottom: 10px; }
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.4); max-width: 260px; line-height: 1.7; }
+.footer-brand-arabic { font-family: 'Poppins', sans-serif; font-size: 32px; color: var(--gold); margin-top: 12px; }
+.footer-nav { display: flex; gap: 32px; flex-wrap: wrap; align-items: center; padding-top: 6px; }
+.footer-nav a { text-decoration: none; font-size: 13px; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+.footer-nav a:hover { color: var(--gold); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.footer-bottom span { font-size: 12px; color: rgba(255,255,255,0.28); }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white); border-radius: 20px;
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  background: var(--dark); padding: 32px 36px 28px;
+  border-radius: 20px 20px 0 0; position: relative;
+}
+.modal-header h2 { font-family: 'Poppins', sans-serif; font-size: 28px; color: var(--white); margin-bottom: 4px; }
+.modal-header p { font-size: 13px; color: rgba(255,255,255,0.4); }
+.modal-close {
+  position: absolute; top: 20px; right: 24px;
+  background: rgba(255,255,255,0.1); border: none; color: white;
+  width: 36px; height: 36px; border-radius: 50%;
+  font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.2); }
+.modal-body { padding: 32px 36px 36px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-field { margin-bottom: 18px; }
+.form-field label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 7px; }
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%; padding: 12px 15px;
+  border: 1.5px solid var(--border); border-radius: 9px;
+  font-size: 14px; font-family: 'Poppins', sans-serif;
+  color: var(--text); background: white; outline: none; transition: border-color 0.2s;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--green); }
+.form-field textarea { resize: vertical; min-height: 90px; }
+.form-submit {
+  width: 100%; padding: 15px;
+  background: var(--dark); color: white; border: none; border-radius: 9px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  font-family: 'Poppins', sans-serif; transition: background 0.2s; margin-top: 4px;
+}
+.form-submit:hover { background: var(--green); }
+.form-success { display: none; text-align: center; padding: 20px 0 8px; }
+.form-success .checkmark { font-size: 48px; margin-bottom: 14px; }
+.form-success h3 { font-family: 'Poppins', sans-serif; font-size: 24px; color: var(--dark); margin-bottom: 8px; }
+.form-success p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 90px 20px 0; }
+  .hero-stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .hero-stat { padding: 22px 12px; }
+  .hero-stat-num { font-size: 28px; }
+  #about, #features, #contact, footer { padding: 70px 20px; }
+  .about-two-col { grid-template-columns: 1fr; gap: 32px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .contact-cols-wrap { grid-template-columns: 1fr; padding: 40px 20px; }
+  .contact-col-item { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 16px; }
+  .contact-col-item:last-child { border-bottom: none; }
+  .contact-map-wrap { padding: 0 20px 40px; }
+  .footer-top { flex-direction: column; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal-header, .modal-body { padding-left: 24px; padding-right: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo-text">
+    <div class="nav-logo-icon">
+      <img src="logo.png" alt="Hamidiyya Logo" style="width:44px;height:44px;object-fit:contain;background:white;border-radius:50%;padding:3px;">
+    </div>
+    <div class="nav-brand-name">Hamidiyya Hifzul Quran<span>Academy</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="openModal()">Apply for Admission</button>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Established 2019</div>
+      <h1>Hamidiyya Hifzul Quran Academy</h1>
+      <p class="hero-sub">Nurturing Hafiz and Qaris with intellectual leadership, and fostering a global community of scholars.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="openModal()">Apply for Admission</button>
+        <a href="#about" class="btn-outline">Our History</a>
+      </div>
+    </div>
+  </div>
+  <!-- WHITE STATS BAR -->
+  <div class="hero-stats-bar">
+    <div class="hero-stat">
+      <div class="hero-stat-num" style="color:#1a5c3a;">30<span>+</span></div>
+      <div class="hero-stat-label">Hafiz Moulded</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" style="color:#1a5c3a;">25<span>+</span></div>
+      <div class="hero-stat-label">Active Learners</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" style="color:#1a5c3a;">7</div>
+      <div class="hero-stat-label">Years of Glory</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" style="font-size:26px;color:#c9a84c;">Global</div>
+      <div class="hero-stat-label">Alumni Network</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner-full">
+    <div class="eyebrow">About Us</div>
+    <h2 class="section-title-dark">Nurturing Quranic Excellence for Future Generations</h2>
+    <div class="about-two-col">
+      <div class="about-col">
+        <p class="body-text">Hamidiyya Hifzul Quran Academy, situated at Manal Palli, Edakkad, is a premier institution established in 2019 with a singular mission — to nurture devoted memorizers of the Holy Quran. Rooted in the rich Islamic educational tradition of Kerala, the Academy has quickly become a beacon of Quranic excellence in the region.</p>
+        <p class="body-text">Our students are guided by highly qualified Ustads who hold certified Ijazah in Hifz and Tajweed, ensuring every student receives authentic and unbroken knowledge passed down through generations of Quranic scholars.</p>
+        <p class="body-text">Beyond memorization, Hamidiyya fosters a complete Islamic personality — instilling discipline, love for the Quran, and a deep spiritual connection in every student who walks through our doors.</p>
+      </div>
+      <div class="about-col">
+        <div class="about-highlights">
+          <div class="about-highlight-item">
+            <div class="about-hi-icon">📖</div>
+            <div>
+              <h4>Full Hifz Program</h4>
+              <p>Complete memorization of all 30 Juz under expert Hafiz with continuous revision and evaluation.</p>
+            </div>
+          </div>
+          <div class="about-highlight-item">
+            <div class="about-hi-icon">🕌</div>
+            <div>
+              <h4>Residential Facility</h4>
+              <p>A safe, structured residential environment where students live, learn, and grow together in an Islamic atmosphere.</p>
+            </div>
+          </div>
+          <div class="about-highlight-item">
+            <div class="about-hi-icon">🏅</div>
+            <div>
+              <h4>Certified Ijazah Ustads</h4>
+              <p>All instructors hold direct Ijazah certification — an authentic chain of Quranic transmission from teacher to student.</p>
+            </div>
+          </div>
+          <div class="about-highlight-item">
+            <div class="about-hi-icon">🌍</div>
+            <div>
+              <h4>Growing Alumni Network</h4>
+              <p>Our graduates serve as Imams, teachers, and community leaders across Kerala and beyond.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section id="features">
+  <div class="features-inner">
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🎙️</div>
+        <h3>Qiraath Training</h3>
+        <p>In-depth training in the authentic modes of Quranic recitation. A carefully structured curriculum covering correct Makhraj, Sifaat, and Tajweed rules under qualified instructors.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏅</div>
+        <h3>Tajweed Classes by Renowned Hafiz</h3>
+        <p>Exclusive Tajweed classes conducted directly by recognized Hafiz and Qaris of Kerala. A rare opportunity to learn from Ijazah-certified Ustads through direct transmission of knowledge.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🌙</div>
+        <h3>Structured Spiritual Life</h3>
+        <p>A disciplined daily routine alongside Hifz — Fard prayers in congregation, Dhikr, Fajr Quran Dars, and Islaahi classes — forming a complete and balanced way of spiritual living.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <!-- Purple header banner like MAQS -->
+  <div class="contact-banner">
+    <h2>Contact Us</h2>
+    <p>Home / Contact</p>
+  </div>
+  <!-- 3-column contact info -->
+  <div class="contact-cols-wrap">
+    <div class="contact-col-item">
+      <div class="contact-col-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a5c3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h3>Our Location</h3>
+      <p>Hamidiyya Hifzul Quran Academy<br>Manal Palli, Edakkad, Kerala</p>
+      <div class="contact-col-line"></div>
+    </div>
+    <div class="contact-col-item">
+      <div class="contact-col-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a5c3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.38 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/></svg>
+      </div>
+      <h3>Call Anytime</h3>
+      <p><a href="tel:+910000000000">+91 00000 00000</a></p>
+      <span>Connect with us</span>
+      <div class="contact-col-line"></div>
+    </div>
+    <div class="contact-col-item">
+      <div class="contact-col-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a5c3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <h3>Send Mail</h3>
+      <p><a href="mailto:info@hamidiyyaacademy.com">info@hamidiyyaacademy.com</a></p>
+      <span>Drop us a line anytime!</span>
+      <div class="contact-col-line"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Hamidiyya Hifzul Quran Academy</div>
+        <p>Nurturing the memorizers of the Holy Quran — building a generation rooted in divine knowledge.</p>
+        <div class="footer-brand-arabic">حامدية</div>
+      </div>
+      <div class="footer-nav">
+        <a href="#about">About</a>
+        <a href="#features">Our Offerings</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Hamidiyya Hifzul Quran Academy. All Rights Reserved.</span>
+      <span>Kerala, India</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ADMISSION MODAL -->
+<div class="modal-overlay" id="admissionModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2>Apply for Admission</h2>
+      <p>Fill in the details below and we will get back to you shortly.</p>
+    </div>
+    <div class="modal-body">
+      <div id="formContent">
+        <div class="form-row">
+          <div class="form-field">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name">
+          </div>
+          <div class="form-field">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 00000 00000">
+        </div>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Student Age</label>
+            <input type="number" placeholder="Age" min="5" max="30">
+          </div>
+          <div class="form-field">
+            <label>Gender</label>
+            <select>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Program of Interest</label>
+          <select>
+            <option value="">Select a program</option>
+            <option>Hifzul Quran (Full)</option>
+            <option>Qiraath Training</option>
+            <option>Tajweed Classes</option>
+            <option>Islamic Studies (Dars)</option>
+            <option>Nazirah (Reading)</option>
+            <option>Evening Classes</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Current Quran Level</label>
+          <select>
+            <option value="">Select level</option>
+            <option>Beginner (Learning Alphabets)</option>
+            <option>Can read with difficulty</option>
+            <option>Can read fluently</option>
+            <option>Partial Hifz completed</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Any additional information or questions..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Submit Application</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="checkmark">✅</div>
+        <h3>Application Received!</h3>
+        <p>Thank you for your interest in Hamidiyya Hifzul Quran Academy.<br>We will contact you within 1–2 working days. إن شاء الله</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('admissionModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('admissionModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('admissionModal')) closeModal();
+  }
+  function submitForm() {
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(closeModal, 3000);
+  }
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.cssText = open ? 'display:none' : 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:#0d1f17;padding:20px 24px;border-bottom:1px solid rgba(201,168,76,0.2);gap:18px;z-index:199;';
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { navLinks.style.display = 'none'; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
